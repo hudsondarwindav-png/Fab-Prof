@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html class="h-full bg-slate-50">
+<head>
+  <title>Fab-Prof | Sistema Escolar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    [x-cloak] { display: none !important; }
+    .sidebar-active { background-color: rgba(255, 255, 255, 0.1); color: white; }
+  </style>
+</head>
+
+<body class="h-full antialiased font-sans text-slate-900" x-data="{ mobileMenuOpen: false }">
+  
+  <%# --- SIDEBAR DESKTOP --- %>
+  <aside class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col bg-[#0f172a] text-white z-40">
+    <div class="flex h-16 items-center px-6 border-b border-white/5 shrink-0">
+      <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 shadow-lg">
+        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+      </div>
+      <span class="ml-3 text-lg font-bold tracking-tight text-white">Fab-Prof</span>
+    </div>
+    
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <%= link_to root_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition" do %>
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      <% end %>
+      <%= link_to students_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition" do %>
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        Alunos
+      <% end %>
+      <%= link_to  school_grades_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition" do %>
+        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        Turmas
+      <% end %>
+      <%= link_to  subjects_path, class: "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition" do %>
+        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        Disciplinas
+      <% end %>
+    </nav>
+  </aside>
+
+
+  <%# --- SIDEBAR MOBILE --- %>
+  <div x-show="mobileMenuOpen" x-cloak class="fixed inset-0 z-50 lg:hidden">
+    <%# Fundo escuro %>
+    <div @click="mobileMenuOpen = false" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+    
+    <%# Painel do menu %>
+    <nav class="fixed inset-y-0 left-0 w-full max-w-xs bg-[#0f172a] shadow-2xl flex flex-col">
+      <div class="flex h-16 items-center justify-between px-6 border-b border-white/5">
+        <span class="text-white font-bold text-lg">Fab-Prof</span>
+        <button @click="mobileMenuOpen = false" class="p-2 rounded-lg text-white/70 hover:bg-white/10">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="px-4 py-6 space-y-4">
+        <%= link_to root_path, class: "flex items-center gap-4 px-4 py-3 text-white font-medium rounded-xl hover:bg-white/5" do %>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Dashboard
+        <% end %>
+        <%= link_to students_path, class: "flex items-center gap-4 px-4 py-3 text-white font-medium rounded-xl hover:bg-white/5" do %>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          Alunos
+        <% end %>
+        <%= link_to school_grades_path, class: "flex items-center gap-4 px-4 py-3 text-white font-medium rounded-xl hover:bg-white/5" do %>
+          <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          Turmas
+        <% end %>
+        <%= link_to subjects_path, class: "flex items-center gap-4 px-4 py-3 text-white font-medium rounded-xl hover:bg-white/5" do %>
+          <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          Disciplinas
+        <% end %>
+      </div>
+    </nav>
+  </div>
+
+  <%# --- ÁREA DE CONTEÚDO --- %>
+  <div class="lg:pl-64 flex flex-col min-h-screen">
+    <header class="sticky top-0 z-30 h-16 flex items-center justify-between px-4 md:px-8 bg-white border-b border-slate-200 shadow-sm">
+      <div class="flex items-center gap-4">
+        <button @click="mobileMenuOpen = true" class="lg:hidden p-2 text-slate-500 hover:bg-slate-50 rounded-lg">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+        <div class="hidden md:block">
+           <input type="text" placeholder="Buscar alunos, turmas..." class="w-64 px-4 py-2 text-sm bg-slate-100 border-none rounded-full focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:block text-right">
+          <p class="text-sm font-bold text-slate-700">Coord. Helena</p>
+          <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Administradora</p>
+        </div>
+        <div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold shadow-md">H</div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 md:p-8">
+      <%= yield %>
+    </main>
+  </div>
+
+  <%= turbo_frame_tag "modal" %>
+</body>
+</html>

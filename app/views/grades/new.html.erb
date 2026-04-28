@@ -1,0 +1,72 @@
+<div class="container mx-auto max-w-2xl py-8">
+  <%# Cabeçalho %>
+  <div class="mb-8 flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Lançar Notas</h1>
+      <p class="text-slate-500">Aluno: <span class="font-semibold text-blue-600"><%= @student.name %></span></p>
+    </div>
+    <%= link_to student_path(@student), class: "text-sm font-bold text-slate-400 hover:text-slate-600 transition" do %>
+      Voltar ao Boletim
+    <% end %>
+  </div>
+
+  <%# Erros de Validação %>
+  <% if @grade.errors.any? %>
+    <div class="mb-6 rounded-xl border border-rose-100 bg-rose-50 p-4 text-rose-700 shadow-sm">
+      <h2 class="mb-2 text-sm font-bold">Corrija os seguintes erros:</h2>
+      <ul class="list-inside list-disc text-xs">
+        <% @grade.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# Card do Formulário %>
+  <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:p-8">
+    <%= form_with model: [@student, @grade], class: "space-y-6" do |f| %>
+      
+      <%# Seleção de Matéria %>
+      <div class="space-y-2">
+        <%= f.label :subject_id, "Disciplina / Matéria", class: "block text-[10px] font-bold uppercase tracking-widest text-slate-400" %>
+        <div class="relative">
+          <%= f.collection_select :subject_id, Subject.all, :id, :name, { prompt: "Escolha a matéria" }, 
+              { required: true, class: "w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 transition-all cursor-pointer" } %>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-slate-50">
+
+      <%# Grid de Notas %>
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div class="space-y-2">
+          <%= f.label :n1, "Nota 1", class: "block text-[10px] font-bold uppercase tracking-widest text-slate-400" %>
+          <%= f.number_field :n1, step: 0.1, placeholder: "0.0", class: "w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-center font-bold text-slate-700 outline-none focus:ring-2 focus:ring-blue-500 transition-all" %>
+        </div>
+
+        <div class="space-y-2">
+          <%= f.label :n2, "Nota 2", class: "block text-[10px] font-bold uppercase tracking-widest text-slate-400" %>
+          <%= f.number_field :n2, step: 0.1, placeholder: "0.0", class: "w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-center font-bold text-slate-700 outline-none focus:ring-2 focus:ring-blue-500 transition-all" %>
+        </div>
+
+        <div class="space-y-2">
+          <%= f.label :n3, "Nota 3", class: "block text-[10px] font-bold uppercase tracking-widest text-slate-400" %>
+          <%= f.number_field :n3, step: 0.1, placeholder: "0.0", class: "w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-center font-bold text-slate-700 outline-none focus:ring-2 focus:ring-blue-500 transition-all" %>
+        </div>
+
+        <div class="space-y-2">
+          <%= f.label :n4, "Nota 4", class: "block text-[10px] font-bold uppercase tracking-widest text-slate-400" %>
+          <%= f.number_field :n4, step: 0.1, placeholder: "0.0", class: "w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-center font-bold text-slate-700 outline-none focus:ring-2 focus:ring-blue-500 transition-all" %>
+        </div>
+      </div>
+
+      <%# Botão Salvar %>
+      <div class="pt-4">
+        <%= f.submit "Salvar e Atualizar Boletim", class: "w-full cursor-pointer rounded-xl bg-blue-600 px-6 py-4 font-bold text-white shadow-lg shadow-blue-200 transition-all hover:bg-blue-700 active:scale-[0.98]" %>
+      </div>
+    <% end %>
+  </div>
+</div>

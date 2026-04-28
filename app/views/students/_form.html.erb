@@ -1,0 +1,99 @@
+<%= form_with model: @student, local: true, class: "contents" do |f| %>
+  <div class="container mx-auto max-w-4xl pb-12">
+    
+    <%# Cabeçalho %>
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Cadastro de Aluno</h1>
+        <p class="text-slate-500">Preencha os dados básicos e escolares do estudante.</p>
+      </div>
+      <%= link_to "Cancelar", students_path, class: "text-sm font-semibold text-slate-400 hover:text-slate-600 transition" %>
+    </div>
+
+    <div class="space-y-8">
+      <%# Card 1: Dados Pessoais %>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+        <div class="flex items-center gap-3 mb-6 border-b border-slate-50 pb-4">
+          <h2 class="text-lg font-bold text-slate-800">Dados Pessoais</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="md:col-span-2">
+            <%= f.label :name, "Nome Completo *", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.text_field :name, placeholder: "Ex: João da Silva", class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-slate-50/50" %>
+          </div>
+
+          <div>
+            <%= f.label :birth_date, "Data de Nascimento", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.date_field :birth_date, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+
+          <div>
+            <%= f.label :cpf, "CPF", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.text_field :cpf, placeholder: "000.000.000-00", class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+
+          <div class="md:col-span-2">
+            <%= f.label :gender, "Gênero", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.select :gender, ["Masculino", "Feminino", "Outro", "Prefiro não informar"], { include_blank: "Selecione" }, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50 appearance-none" %>
+          </div>
+        </div>
+      </div>
+
+      <%# Card 2: Informações Escolares %>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+        <h2 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-50 pb-4">Informações Escolares</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= f.label :registration_number, "Matrícula *", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.text_field :registration_number, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+
+          <div>
+            <%= f.label :school_grade_id, "Turma/Série *", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.collection_select :school_grade_id, SchoolGrade.all, :id, :name, { prompt: "Selecione a Turma" }, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+
+          <div class="md:col-span-2">
+            <%= f.label :enrollment_date, "Data de Matrícula", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.date_field :enrollment_date, value: Time.now.strftime('%Y-%m-%d'), class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+        </div>
+      </div>
+
+      <%# Card 3: Contato e Endereço %>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+        <h2 class="text-lg font-bold text-slate-800 mb-6 border-b border-slate-50 pb-4">Contato e Endereço</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="md:col-span-2">
+            <%= f.label :guardian_name, "Nome do Responsável", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.text_field :guardian_name, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+
+          <div>
+            <%= f.label :phone, "Telefone", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.telephone_field :phone, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+
+          <div>
+            <%= f.label :email, "E-mail", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.email_field :email, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+
+          <div class="md:col-span-2">
+            <%= f.label :address, "Endereço Completo", class: "block text-[10px] font-bold text-slate-400 uppercase mb-2 tracking-widest" %>
+            <%= f.text_area :address, rows: 3, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none bg-slate-50/50" %>
+          </div>
+        </div>
+      </div>
+
+      <%# Botões Finais %>
+      <div class="flex items-center justify-end gap-4">
+        <%= link_to "Descartar", students_path, class: "px-6 py-3 font-bold text-slate-400 hover:text-slate-600 transition" %>
+        <%= f.submit "Finalizar Cadastro", class: "px-10 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 cursor-pointer transition-all" %>
+      </div>
+    </div>
+  </div>
+<% end %>

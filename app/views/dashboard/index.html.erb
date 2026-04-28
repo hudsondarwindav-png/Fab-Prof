@@ -1,0 +1,105 @@
+<div class="container mx-auto">
+  <%# Cabeçalho do Dashboard %>
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Dashboard</h1>
+    <p class="text-slate-500">Visão geral do desempenho da escola neste período letivo.</p>
+  </div>
+
+  <%# Grid de Cards de Métricas %>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    
+    <%# Total de Alunos %>
+    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
+      <div>
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total de Alunos</p>
+        <h3 class="text-3xl font-black text-slate-800"><%= @total_students %></h3>
+        <p class="text-xs text-slate-500 mt-1"><span class="text-emerald-500 font-bold">●</span> <%= @active_students %> ativos</p>
+      </div>
+      <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+      </div>
+    </div>
+
+    <%# Turmas Ativas %>
+    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
+      <div>
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Turmas Ativas</p>
+        <h3 class="text-3xl font-black text-slate-800"><%= @total_classes %></h3>
+        <p class="text-xs text-slate-500 mt-1">de <%= @available_slots %> disponíveis</p>
+      </div>
+      <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-7h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+      </div>
+    </div>
+
+    <%# Taxa de Aprovação %>
+    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
+      <div>
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Taxa de Aprovação</p>
+        <h3 class="text-3xl font-black text-slate-800"><%= @approval_rate %>%</h3>
+        <p class="text-xs text-slate-500 mt-1"><span class="text-blue-500 font-bold">↑</span> <%= @approved_count %> aprovados</p>
+      </div>
+      <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+      </div>
+    </div>
+
+    <%# Média Geral %>
+    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
+      <div>
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Média Geral</p>
+        <h3 class="text-3xl font-black text-slate-800"><%= @global_average %></h3>
+        <p class="text-xs text-slate-500 mt-1">todas as disciplinas</p>
+      </div>
+      <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <%# Seção de Gráficos e Tabelas de Ranking %>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+    
+    <%# Coluna Esquerda: Desempenho por Turma (Simulando Gráfico com Barras Tailwind) %>
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-slate-800 mb-6">Desempenho por Turma</h3>
+      <div class="space-y-6">
+        <% @classes_performance.each do |turma| %>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <span class="font-bold text-slate-600"><%= turma[:name] %></span>
+              <span class="font-black text-blue-600"><%= turma[:avg] %></span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3">
+              <div class="bg-blue-500 h-3 rounded-full transition-all duration-1000" style="width: <%= (turma[:avg].to_f / 10 * 100).clamp(0, 100) %>%"></div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Coluna Direita: Top Alunos %>
+    <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-slate-800 mb-6">Top 5 Alunos</h3>
+      <div class="space-y-4">
+        <% @top_students.each_with_index do |student, index| %>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50/50 border border-slate-50">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+                <%= index + 1 %>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-slate-700 truncate w-32"><%= student.name %></p>
+                <p class="text-[10px] text-slate-400 uppercase font-bold"><%= student.school_grade&.name %></p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-black text-emerald-600"><%= student.general_average %></p>
+              <p class="text-[10px] text-slate-400 font-bold uppercase">Média</p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

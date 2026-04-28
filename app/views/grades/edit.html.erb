@@ -1,0 +1,40 @@
+<%= turbo_frame_tag "modal" do %>
+  <%# Fundo com desfoque (backdrop-blur) fica muito moderno %>
+  <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm overflow-y-auto h-full w-full z-50 flex items-center justify-center p-4">
+    
+    <%# Container arredondado e com sombra maior %>
+    <div class="relative mx-auto p-6 md:p-8 border-none w-full max-w-sm shadow-2xl rounded-2xl bg-white animate-in fade-in zoom-in duration-200">
+      
+      <h3 class="text-xl font-bold mb-6 text-slate-800 tracking-tight">Editar Notas: <span class="text-blue-600"><%= @grade.subject.name %></span></h3>
+
+      <%= form_with(model: [@student, @grade], method: :patch, data: { turbo_frame: "_top" }) do |f| %>
+        
+        <div class="mb-5">
+          <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Disciplina</label>
+          <p class="p-3 bg-slate-50 rounded-xl text-slate-600 font-medium border border-slate-100"><%= @grade.subject.name %></p>
+          <%= f.hidden_field :subject_id %>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          <% [[:n1, "Nota 1"], [:n2, "Nota 2"], [:n3, "Nota 3"], [:n4, "Nota 4"]].each do |field, label| %>
+            <div>
+              <%= f.label field, label, class: "block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5" %>
+              <%= f.number_field field, step: 0.1, class: "w-full p-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all text-center font-bold text-slate-700 bg-slate-50/50" %>
+            </div>
+          <% end %>
+        </div>
+
+        <%# Botões alinhados e com estados de hover %>
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-50">
+          <%= link_to "Cancelar", student_path(@student), 
+              data: { turbo_frame: "_top" }, 
+              class: "px-4 py-2 text-sm font-bold text-slate-400 hover:text-slate-600 transition" %>
+          
+          <%= f.submit "Salvar Alterações", 
+              class: "bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-emerald-700 cursor-pointer shadow-lg shadow-emerald-200 transition-all active:scale-95" %>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+<% end %>

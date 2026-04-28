@@ -1,0 +1,43 @@
+<div class="container mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Disciplinas</h1>
+    <p class="text-slate-500">Disciplinas oferecidas e desempenho médio dos alunos.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @subjects.each do |subject| %>
+      <div class="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm hover:shadow-md transition-all">
+        
+        <%# Ícone e Nome %>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-emerald-100">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800"><%= subject.name %></h3>
+            <p class="text-xs text-slate-400 font-medium"><%= subject.students_count %> alunos avaliados</p>
+          </div>
+        </div>
+
+        <%# Média e Barra de Progresso %>
+        <div class="space-y-3">
+          <div class="flex justify-between items-end">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Média geral</span>
+            <span class="text-2xl font-black <%= subject.general_average >= 7 ? 'text-emerald-500' : 'text-rose-500' %>">
+              <%= subject.general_average %>
+            </span>
+          </div>
+          
+          <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <%# A cor da barra muda conforme a nota %>
+            <div class="h-full rounded-full transition-all duration-1000 <%= subject.general_average >= 7 ? 'bg-emerald-500' : 'bg-rose-500' %>" 
+                 style="width: <%= (subject.general_average * 10).clamp(5, 100) %>%">
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,4 @@
+<h1>Editar Aluno: <%= @student.name %></h1>
+
+<%# O form_with sabe que se o @student já existir no banco, ele deve enviar para a ação 'update' %>
+<%= render "form", student: @student %>

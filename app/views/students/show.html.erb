@@ -1,0 +1,118 @@
+<div class="container mx-auto px-2 sm:px-4 py-4 md:py-8">
+  <%# Cabeçalho Responsivo %>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 md:mb-8 gap-4">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight text-center sm:text-left">Perfil do Aluno</h1>
+      <p class="text-slate-500 text-sm text-center sm:text-left">Gerenciamento acadêmico e notas</p>
+    </div>
+    <div class="flex flex-wrap justify-center sm:justify-end gap-2">
+      <%= link_to edit_student_path(@student), class: "flex-1 sm:flex-none px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 font-medium transition-all shadow-sm flex items-center justify-center gap-2 text-sm" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+        </svg>
+        <span>Editar</span>
+      <% end %>
+      <%= link_to students_path, class: "flex-1 sm:flex-none px-4 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 font-medium transition-all shadow-sm text-center text-sm" do %>
+        Voltar
+      <% end %>
+    </div>
+  </div>
+
+  <%# Card de Informações: Muda de 1 para 4 colunas dependendo da tela %>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 md:p-6 mb-6 md:mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+      <div class="space-y-1">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Nome Completo</label>
+        <p class="text-slate-700 font-semibold border-l-2 border-blue-500 pl-3 break-words"><%= @student.name %></p>
+      </div>
+      <div class="space-y-1">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Matrícula</label>
+        <p class="text-slate-600 font-medium pl-1">#<%= @student.registration_number %></p>
+      </div>
+      <div class="space-y-1">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Turma Atual</label>
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-600 ring-1 ring-inset ring-blue-500/20">
+            <%= @student.school_grade&.name %>
+          </span>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">E-mail</label>
+        <p class="text-slate-600 truncate pl-1 text-sm" title="<%= @student.email %>"><%= @student.email %></p>
+      </div>
+    </div>
+  </div>
+
+  <%# Seção do Boletim: overflow-x-auto é a chave da responsividade aqui %>
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div class="p-4 md:p-6 border-b border-slate-50 flex flex-row justify-between items-center bg-white">
+      <div class="flex items-center gap-2 md:gap-3">
+        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 00-2-2V5a2 2 0 002-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <h2 class="text-lg md:text-xl font-bold text-slate-800">Boletim</h2>
+      </div>
+      <%= link_to new_student_grade_path(@student), class: "inline-flex items-center gap-1 md:gap-2 text-xs md:text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Lançar Nota</span>
+      <% end %>
+    </div>
+
+    <div class="overflow-x-auto"> 
+      <%# Definimos uma largura mínima (min-w-[600px]) para a tabela não "esmagar" no celular %>
+      <table class="min-w-full text-left border-collapse table-auto">
+        <thead>
+          <tr class="bg-slate-50/50 text-slate-500 uppercase text-[10px] font-bold tracking-wider">
+            <th class="px-4 md:px-6 py-4 border-b border-slate-100 min-w-[150px]">Disciplina</th>
+            <th class="px-2 md:px-4 py-4 text-center border-b border-slate-100">N1</th>
+            <th class="px-2 md:px-4 py-4 text-center border-b border-slate-100">N2</th>
+            <th class="px-2 md:px-4 py-4 text-center border-b border-slate-100">N3</th>
+            <th class="px-2 md:px-4 py-4 text-center border-b border-slate-100">N4</th>
+            <th class="px-2 md:px-4 py-4 text-center border-b border-slate-100">Média</th>
+            <th class="px-4 md:px-6 py-4 text-center border-b border-slate-100">Status</th>
+            <th class="px-4 md:px-6 py-4 text-right pr-6 md:pr-10 border-b border-slate-100">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-50">
+          <% if @student.grades.any? %>
+            <% @student.grades.each do |grade| %>
+              <tr class="hover:bg-slate-50/50 transition-colors group">
+                <td class="px-4 md:px-6 py-4 font-bold text-slate-700 text-sm md:text-base"><%= grade.subject.name %></td>
+                <td class="px-2 md:px-4 py-4 text-center text-slate-600 text-xs md:text-sm font-medium"><%= number_with_precision(grade.n1, precision: 1) || '-' %></td>
+                <td class="px-2 md:px-4 py-4 text-center text-slate-600 text-xs md:text-sm font-medium"><%= number_with_precision(grade.n2, precision: 1) || '-' %></td>
+                <td class="px-2 md:px-4 py-4 text-center text-slate-600 text-xs md:text-sm font-medium"><%= number_with_precision(grade.n3, precision: 1) || '-' %></td>
+                <td class="px-2 md:px-4 py-4 text-center text-slate-600 text-xs md:text-sm font-medium"><%= number_with_precision(grade.n4, precision: 1) || '-' %></td>
+                <td class="px-2 md:px-4 py-4 text-center font-black text-slate-900 bg-slate-50/30 text-xs md:text-sm"><%= number_with_precision(grade.average, precision: 1) %></td>
+                <td class="px-4 md:px-6 py-4 text-center">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-tighter <%= grade.approved? ? 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-500/20' : 'bg-rose-100 text-rose-700 ring-1 ring-rose-500/20' %>">
+                    <%= grade.approved? ? 'APROVADO' : 'REPROVADO' %>
+                  </span>
+                </td>
+                <td class="px-4 md:px-6 py-4 text-right pr-6 md:pr-10 whitespace-nowrap"> 
+                  <%= link_to edit_student_grade_path(@student, grade), 
+                      data: { turbo_frame: "modal" }, 
+                      class: "inline-flex items-center justify-center p-2 text-slate-400 group-hover:text-blue-600 group-hover:bg-blue-50 rounded-lg transition-all" do %>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          <% else %>
+            <tr>
+              <td colspan="8" class="px-6 py-12 text-center text-slate-400 italic text-sm">
+                Nenhuma nota lançada.
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
