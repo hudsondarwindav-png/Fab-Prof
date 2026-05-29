@@ -8,7 +8,7 @@ class StudentsController < ApplicationController
     @student = Student.new(student_params)
 
     if @student.save
-      redirect_to students_path, notice: "Notas salvas com sucesso"
+      redirect_to students_path, notice: "Aluno cadastrado com sucesso!"
     else
       render :new, status: :unprocessable_entity
     end

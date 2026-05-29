@@ -1,7 +1,16 @@
 <div class="container mx-auto">
-  <div class="mb-8">
-    <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Turmas</h1>
-    <p class="text-slate-500">Visão consolidada por turma do ensino fundamental.</p>
+   <%# Cabeçalho da Lista %>
+  <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Turmas</h1>
+      <p class="text-slate-500 text-sm"><%= @school_grades.count %> turmas cadastradas no sistema.</p>
+    </div>
+    <%= link_to new_school_grade_path, class: "inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-bold transition-all shadow-lg shadow-blue-200" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Cadastrar Nova Turma
+    <% end %>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

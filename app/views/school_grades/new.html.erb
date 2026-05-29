@@ -1,0 +1,11 @@
+<% if @school_grade.errors.any? %>
+  <div id="error_explanation" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+    <h2><%= pluralize(@school_grade.errors.count, "erro") %> impediram o salvamento:</h2>
+    <ul>
+      <% @school_grade.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>     
+    </ul>
+    </div>
+<% end %>
+<%= render "form", school_grade: @school_grade %>

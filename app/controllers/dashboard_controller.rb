@@ -5,9 +5,12 @@ class DashboardController < ApplicationController
     @total_classes = SchoolGrade.count
     @available_slots = 10 # Exemplo fixo
 
-    # Exemplo de cálculo de média global (pode ser pesado, use com calma)
-    all_grades = Grade.all
-    @global_average = all_grades.any? ? (all_grades.map(&:average).sum / all_grades.count).round(1) : 0
+    # Cálculo de média global otimizado via SQL
+    # Soma as 4 colunas e divide por 4, tratando nulos como 0
+    @global_average = Grade.average(
+      "(COALESCE(n1, 0) + COALESCE(n2, 0) + COALESCE(n3, 0) + COALESCE(n4, 0)) / 4.0"
+    ).to_f.round(1)
+
     @approval_rate = 71 # Exemplo fixo por enquanto
     @approved_count = 5
 
